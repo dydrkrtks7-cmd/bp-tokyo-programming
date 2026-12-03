@@ -59,6 +59,7 @@ div[data-post-index-navigation="true"] { display:block !important; visibility:vi
 div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
 nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
 nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
 </style>
   <meta property="og:title" content="글 목록 (3/4) · 4-에이전트 영구 최적화 루프 아카데미">
   <meta property="og:description" content="4-에이전트 영구 최적화 루프 아카데미에 올라온 글 목록입니다.">
@@ -71,9 +72,13 @@ nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inlin
     <header><div class="hi"><div class="logo">4-에이전트 루프</div><nav><a href="index.html">홈</a></nav></div></header>
     <main>
       <h1>글 목록</h1>
-      <p>전체 64개 · 3/4 페이지</p>
-      <nav data-site-documents="true" aria-label="사이트 문서" style="display:flex;flex-wrap:wrap;gap:12px;padding:16px 0"><a href="about.html">사이트 소개</a></nav>
+      <p>전체 65개 · 3/4 페이지</p>
+      <nav data-site-documents="true" aria-label="사이트 문서" style="display:flex;flex-wrap:wrap;gap:12px;padding:16px 0"><a href="about.html">사이트 소개</a><a href="blog-1.html">4-에이전트 루프 자동화 프로그램: 심층 가이드</a><a href="blog-2.html">4-에이전트 루프 자동화: 기존 솔루션과의 비교 분석</a><a href="blog-3.html">4-에이전트 루프 코딩 스쿨</a></nav>
       <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/modu-ai-lab-first-app.html">모두의 AI 실험실에서 바이브코딩으로 첫 앱 만들기</a>
+        <p class="post-item__summary">2026년 12월 4일 기준</p>
+      </li>
       <li class="post-item">
         <a class="post-item__link" href="posts/myth-001-455pi.html">무인 마케팅 스쿨에서 배우는 자동화 운영의 기초</a>
         <p class="post-item__summary">마케팅 자동화를 처음 접하는 운영자는 강의실에서 이론을 듣는 것보다 실제 화면 앞에서 설정 흐름을 따라가는 방식을 선호하는 경우가 많다. 4-에이전트 영구 최적화 루프 아카데미는 수강생이 강사 의존</p>
@@ -149,10 +154,6 @@ nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inlin
       <li class="post-item">
         <a class="post-item__link" href="posts/qa-003-1ou6gwc.html">4-에이전트 영구 최적화 루프를 처음 듣는 분들을 위한 안내</a>
         <p class="post-item__summary">4-에이전트 영구 최적화 루프는 네 개의 자율 에이전트가 맡은 영역을 순환하며 성과를 지속적으로 개선하도록 설계된 운영 프레임워크를 말한다. 단순히 작업을 분담하는 것이 아니라, 각 에이전트가 산출</p>
-      </li>
-      <li class="post-item">
-        <a class="post-item__link" href="posts/qa-004-13cwosd.html">무인 마케팅 스쿨의 4-에이전트 루프 자동화 코딩을 바라보는 시선</a>
-        <p class="post-item__summary">남들이 모두 자동화의 효율성을 예찬할 때 나는 그 이면의 비효율을 먼저 따져본다. 무인 마케팅 스쿨에서 가르치는 4-에이전트 루프 구조는 겉보기엔 그럴싸하다. 기획, 제작, 발행, 분석이라는 네 가</p>
       </li>
       </ul>
     <nav class="pager">
