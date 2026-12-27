@@ -1,51 +1,7 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>무인 마케팅 스쿨의 4-에이전트 루프 자동화 프로그램 설계 전략</title>
-<meta name="description" content="세상 사람들은 다들 자동화가 마법인 줄 안다. 버튼 하나 누르면 돈이 쏟아지는 자판기라도 되는 줄 아는 모양인데 실상은 그렇지 않다. 무인 마케팅 스쿨에서 가르치는 4-에이전트 루프 구조는 그저 비효율을 걷어내는 설계 도구일 뿐이다.">
-  <link rel="canonical" href="https://program-school.online/posts/field_note-004-1r5v2t1.html">
-  <style>
-    body { font-family: sans-serif; line-height: 1.8; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; }
-    h1 { font-family: serif; color: #111; margin-bottom: 0.5em; }
-    h2 { font-size: 1.4em; margin: 1.5em 0 0.5em; color: #222; }
-    h3 { font-size: 1.15em; margin: 1.2em 0 0.4em; color: #444; }
-    p { margin: 0 0 1em; }
-    a { color: #3182ce; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
-  <meta property="og:url" content="https://program-school.online/posts/field_note-004-1r5v2t1.html">
-<style data-post-index-reader-style="true">
-div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
-div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
-nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
-nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
-:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
-</style>  <meta property="og:title" content="무인 마케팅 스쿨의 4-에이전트 루프 자동화 프로그램 설계 전략">
-  <meta property="og:description" content="세상 사람들은 다들 자동화가 마법인 줄 안다. 버튼 하나 누르면 돈이 쏟아지는 자판기라도 되는 줄 아는 모양인데 실상은 그렇지 않다. 무인 마케팅 스쿨에서 가르치는 4-에이전트 루프 구조는 그저 비효율을 걷어내는 설계 도구일 뿐이다.">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>글 통합 | 4-에이전트 루프에서 입력 형식 오류 찾기</title>
+<meta name="description" content="이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다. 4-에이전트 루프에서 입력 형식 오류 찾기"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://program-school.online/posts/qa-005-u8fgjr.html"><meta http-equiv="refresh" content="0; url=https://program-school.online/posts/qa-005-u8fgjr.html">  <meta property="og:url" content="https://program-school.online/posts/qa-005-u8fgjr.html">
+  <meta property="og:title" content="글 통합 | 4-에이전트 루프에서 입력 형식 오류 찾기">
+  <meta property="og:description" content="이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다. 4-에이전트 루프에서 입력 형식 오류 찾기">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-</head>
-<body>
-  <header>
-    <a href="../index.html">← 목록으로 돌아가기</a>
-  </header>
-  <main>
-      <h1>무인 마케팅 스쿨의 4-에이전트 루프 자동화 프로그램 설계 전략</h1>
-      <div class="content">
-        <p>세상 사람들은 다들 자동화가 마법인 줄 안다. 버튼 하나 누르면 돈이 쏟아지는 자판기라도 되는 줄 아는 모양인데 실상은 그렇지 않다. 무인 마케팅 스쿨에서 가르치는 4-에이전트 루프 구조는 그저 비효율을 걷어내는 설계 도구일 뿐이다. 누군가는 이걸로 대단한 수익을 올리겠다고 달려들지만, 나는 이게 얼마나 정교하고 피곤한 작업인지부터 짚고 넘어가는 편이다. 낭만은 빼고 구조만 보라는 뜻이다.</p>
-        <p>4-에이전트 루프가 기존 자동화와 다른 지점은 명확하다. 단순히 일을 분담하는 수준이 아니라, 에이전트끼리 서로의 결과물을 검증하고 피드백하며 루프를 닫는다는 점이다. 대개는 이 구조를 과대평가한다. 에이전트가 알아서 생각하고 발전한다고 믿는데, 사실 코딩한 인간이 입력값을 어떻게 제어하느냐에 따라 성능이 결정된다. 인간이 게으르면 프로그램도 게을러진다. 기계가 사람을 대체하는 게 아니라, 사람이 기계를 얼마나 귀찮게 관리하느냐의 싸움이다.</p>
-        <p>이 스쿨에서 다루는 코딩 방식은 제법 독특하다. 흔히 쓰는 라이브러리를 가져다 쓰는 수준을 넘어, 에이전트 간의 통신 프로토콜을 직접 제어하게 만든다. 남들은 다들 쉽게 가려고 프레임워크에 의존하는데, 여기서 고집스럽게 바닥부터 짜게 만드는 건 꽤 마음에 든다. 효율만 따지면 바보 같은 짓이지만, 나중에 서버가 꼬였을 때 스스로 고칠 수 있는 사람은 결국 이 방식을 익힌 사람뿐이다. 편한 길만 찾는 부류는 일주일도 못 버티고 떨어져 나간다.</p>
-        <p>에이전트 설계에서 가장 중요한 건 실패를 상정하는 능력이다. 무인 마케팅의 핵심은 성공률이 아니라 실패했을 때 시스템이 어떻게 복구되느냐에 있다. 루프가 멈추지 않고 스스로 오류를 수정하도록 만드는 코딩 기술은 말로만 들으면 거창하지만, 실제로는 아주 지루한 예외 처리의 연속이다. 사람들은 화려한 결과물에만 집착하지만 정작 돈이 되는 건 그 뒤에 숨겨진 촘촘한 안전장치들이다. 그런 디테일을 신경 쓰지 않는다면 굳이 이런 프로그램을 배울 이유가 없다.</p>
-        <p>지금 시장에 쏟아지는 자동화 강의들이 죄다 쉽고 빠르다는 소리만 늘어놓을 때, 여기서 가르치는 방식은 오히려 속도를 늦추라고 권한다. 성급하게 루프를 돌려봐야 데이터만 오염될 뿐이다. 에이전트에게 충분한 맥락을 주입하고, 루프의 각 단계가 유기적으로 물려 돌아가는지 확인하는 과정이 전체 작업의 팔 할이다. 기술을 배워서 내 것으로 만드는 데는 끈기가 필요하다. 적당히 찍어낸 결과물을 자동화라고 부르며 만족하는 건 취미 생활에 가깝다. 프로는 그저 돌아가는 기계가 아니라, 멈추지 않는 구조를 만드는 법을 배운다.</p>
-        <p><a href="https://ghostvessel.space/" target="_blank" rel="noopener noreferrer">공식 가이드 채널</a></p>
-      </div>
-        <nav class="post-pager" aria-label="글 이동">
-      <a class="post-pager__prev" href="field_note-003-tyhkue.html">← 무인 마케팅 스쿨, 매일 반복되는 최적화 루프를 운영하다</a>
-      <a class="post-pager__index" href="../posts.html">글 목록</a>
-      <a class="post-pager__next" href="field_note-004-6b159e.html">4에이전트 루프 코딩 스쿨에서 진짜 중요한 건 '4'가 아니다 →</a>
-    </nav>
-    </main>
-</body>
-</html>
+</head><body><main><h1>글을 한곳에 모았습니다</h1><p>이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다.</p><p><a href="https://program-school.online/posts/qa-005-u8fgjr.html">4-에이전트 루프에서 입력 형식 오류 찾기</a></p><nav><a href="../posts.html">글 목록</a></nav></main></body></html>

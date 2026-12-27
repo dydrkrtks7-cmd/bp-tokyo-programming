@@ -1,50 +1,7 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>무인 마케팅 스쿨의 에이전트 설계에서 간과하는 한 가지</title>
-<meta name="description" content="4-에이전트 루프 자동화가 수익을 가져다준다는 말은 이제 식상하다. 시장에는 온통 프로그램 하나로 자는 동안 돈이 들어온다는 달콤한 광고뿐이다. 하지만 그 이면의 코딩 구조를 들여다보면 정작 핵심을 놓치고 있다는 게 내 생각이다.">
-  <link rel="canonical" href="https://program-school.online/posts/guide-002-ugb05x.html">
-  <style>
-    body { font-family: sans-serif; line-height: 1.8; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; }
-    h1 { font-family: serif; color: #111; margin-bottom: 0.5em; }
-    h2 { font-size: 1.4em; margin: 1.5em 0 0.5em; color: #222; }
-    h3 { font-size: 1.15em; margin: 1.2em 0 0.4em; color: #444; }
-    p { margin: 0 0 1em; }
-    a { color: #3182ce; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
-  <meta property="og:url" content="https://program-school.online/posts/guide-002-ugb05x.html">
-<style data-post-index-reader-style="true">
-div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
-div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
-nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
-nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
-:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
-</style>  <meta property="og:title" content="무인 마케팅 스쿨의 에이전트 설계에서 간과하는 한 가지">
-  <meta property="og:description" content="4-에이전트 루프 자동화가 수익을 가져다준다는 말은 이제 식상하다. 시장에는 온통 프로그램 하나로 자는 동안 돈이 들어온다는 달콤한 광고뿐이다. 하지만 그 이면의 코딩 구조를 들여다보면 정작 핵심을 놓치고 있다는 게 내 생각이다.">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>글 통합 | 4-에이전트 루프에서 입력 형식 오류 찾기</title>
+<meta name="description" content="이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다. 4-에이전트 루프에서 입력 형식 오류 찾기"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://program-school.online/posts/qa-005-u8fgjr.html"><meta http-equiv="refresh" content="0; url=https://program-school.online/posts/qa-005-u8fgjr.html">  <meta property="og:url" content="https://program-school.online/posts/qa-005-u8fgjr.html">
+  <meta property="og:title" content="글 통합 | 4-에이전트 루프에서 입력 형식 오류 찾기">
+  <meta property="og:description" content="이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다. 4-에이전트 루프에서 입력 형식 오류 찾기">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-</head>
-<body>
-  <header>
-    <a href="../index.html">← 목록으로 돌아가기</a>
-  </header>
-  <main>
-      <h1>무인 마케팅 스쿨의 에이전트 설계에서 간과하는 한 가지</h1>
-      <div class="content">
-        <p>4-에이전트 루프 자동화가 수익을 가져다준다는 말은 이제 식상하다. 시장에는 온통 프로그램 하나로 자는 동안 돈이 들어온다는 달콤한 광고뿐이다. 하지만 그 이면의 코딩 구조를 들여다보면 정작 핵심을 놓치고 있다는 게 내 생각이다. 흔히들 에이전트 간의 조화를 강조하지만, 나는 오히려 이 시스템의 결함인 병목 현상에 집중해야 한다고 본다. 기계적인 루프가 완벽하다는 환상에서 벗어날 때 비로소 수익의 실마리가 잡힌다.</p>
-        <p>많은 입문자가 데이터 수집과 가공에만 과도한 코딩 자원을 쏟아붓는다. 이건 마치 구멍 난 독에 물을 붓는 격이다. 중요한 것은 에이전트가 어떤 방식으로 판단을 내리고 스스로 멈춰야 할 타이밍을 아느냐다. 무인 마케팅 스쿨에서 가르치는 방식이 범용적인 효율에 치우쳐 있다면, 나는 오히려 각 루프의 단계마다 강제로 제동을 거는 브레이크 로직을 권장한다. 무작정 굴러가는 자동화는 결국 서버 비용만 갉아먹는 고철 덩어리에 불과하니까.</p>
-        <p>대부분의 강의는 자동화의 끝을 성공적인 전환으로 정의한다. 그런데 나는 그게 틀렸다고 본다. 진짜 자동화의 완성은 에이전트가 실패한 시도를 기록하고, 그 데이터를 기반으로 코드를 수정하는 과정에 있다. 실패하지 않는 프로그램은 애초에 존재하지 않는다. 시행착오를 루프 안에 내재화하지 않으면, 작은 변수 하나에도 전체 프로세스가 멈춰버리는 불상사가 생긴다. 내가 본 무인 마케팅 스쿨의 커리큘럼 중 유일하게 쓸모 있는 부분이 바로 이 예외 처리 로직이다. 나머지는 사실 좀 지루하다.</p>
-        <p>코드의 복잡도는 성능에 비례하지 않는다. 오히려 간결할수록 운영 관점에서는 점수를 더 높게 쳐준다. 에이전트 하나가 모든 것을 처리하려 들지 마라. 각자의 역할을 파편화해서 독립적으로 돌아가게 만드는 것이 핵심이다. 왜 사람들이 굳이 복잡한 클래스를 짜고 무거운 라이브러리를 끌어다 쓰는지 이해가 안 간다. 가벼운 스크립트만으로도 충분히 목적 달성이 가능하다. 기술의 화려함보다는 얼마나 끈질기게 루프를 유지하느냐가 생존을 결정짓는 법이다. 무인 마케팅 스쿨이 제공하는 뼈대를 기반으로 나만의 변주를 넣을 줄 알아야 비로소 내 것이 된다. 나머지는 각자의 몫이다.</p>
-        <p><a href="https://ghostvessel.space/" target="_blank" rel="noopener noreferrer">ghostvessel.space</a></p>
-      </div>
-        <nav class="post-pager" aria-label="글 이동">
-      <a class="post-pager__prev" href="guide-002-lcbl99.html">← 무인 자동화 스쿨 운영에 꼭 필요한 에이전트 영구 최적화 루프 설계</a>
-      <a class="post-pager__index" href="../posts.html">글 목록</a>
-      <a class="post-pager__next" href="guide-003-18bwmgv.html">권리금 2억 받고 나간 그 가게, 마진율이 8%였다고? 다들 속고 있는 숫자의 함정 →</a>
-    </nav>
-    </main>
-</body>
-</html>
+</head><body><main><h1>글을 한곳에 모았습니다</h1><p>이전에 읽으신 내용은 다음 글에서 이어서 보실 수 있습니다.</p><p><a href="https://program-school.online/posts/qa-005-u8fgjr.html">4-에이전트 루프에서 입력 형식 오류 찾기</a></p><nav><a href="../posts.html">글 목록</a></nav></main></body></html>
